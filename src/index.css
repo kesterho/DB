@@ -14,14 +14,9 @@
   --accent-olive: #5b6a52;
   --accent-slate: #66707a;
   --accent-clay: #b07a6f;
-  --shadow-glow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --shadow-soft: 0 18px 40px rgba(10, 8, 6, 0.35);
   --border-subtle: rgba(255, 255, 255, 0.12);
   --surface-1: rgba(20, 17, 14, 0.75);
   --surface-2: rgba(26, 22, 18, 0.85);
-  --bg-glow-1: rgba(199, 164, 107, 0.18);
-  --bg-glow-2: rgba(154, 122, 75, 0.16);
-  --bg-glow-3: rgba(91, 106, 82, 0.14);
   --font-display: "Fraunces", "Georgia", serif;
   --font-body: "Manrope", "Helvetica Neue", sans-serif;
   --accent-blue: var(--accent-slate);
@@ -41,13 +36,9 @@
   --text-muted: #4d4336;
   --text-faint: #6f6252;
   --text-invert: #f7f2e9;
-  --shadow-glow: 0 18px 48px rgba(20, 16, 12, 0.12);
   --border-subtle: rgba(20, 16, 12, 0.08);
   --surface-1: rgba(255, 255, 255, 0.92);
   --surface-2: rgba(247, 242, 233, 0.95);
-  --bg-glow-1: rgba(199, 164, 107, 0.12);
-  --bg-glow-2: rgba(154, 122, 75, 0.1);
-  --bg-glow-3: rgba(91, 106, 82, 0.08);
 }
 
 * {
@@ -65,61 +56,12 @@ body {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(circle at 12% 18%, var(--bg-glow-1), transparent 55%),
-    radial-gradient(circle at 82% 12%, var(--bg-glow-2), transparent 45%),
-    radial-gradient(circle at 50% 85%, var(--bg-glow-3), transparent 55%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.04), transparent 45%),
-    linear-gradient(0deg, rgba(255, 255, 255, 0.03), transparent 55%);
-  opacity: 0.35;
-  mix-blend-mode: soft-light;
-  z-index: 1;
-  pointer-events: none;
-}
-
 #root {
   min-height: 100vh;
 }
 
 a {
   color: inherit;
-}
-
-.liquid-chrome-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.18;
-  filter: saturate(0.5) contrast(0.9);
-}
-
-.liquid-chrome-layer canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.ambient-glow {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), transparent 60%);
-  z-index: 1;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: 0.22;
 }
 
 .app {
@@ -139,7 +81,6 @@ a {
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
-  box-shadow: var(--shadow-glow);
 }
 
 .hero {
@@ -171,18 +112,9 @@ a {
   border-radius: 24px;
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-glow);
   display: grid;
   gap: 22px;
   overflow: hidden;
-}
-
-.hero-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(140deg, rgba(199, 164, 107, 0.18), transparent 55%);
-  pointer-events: none;
 }
 
 .panel-header,
@@ -242,7 +174,7 @@ a {
 .signal-bar {
   width: 100%;
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(199, 164, 107, 0.6), rgba(199, 164, 107, 0.1));
+  background: var(--accent-gold);
 }
 
 .signal-bar.tall {
@@ -365,19 +297,17 @@ p {
   color: var(--text-main);
   border: 1px solid var(--border-subtle);
   background: transparent;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .btn.primary {
-  background: linear-gradient(130deg, var(--accent-gold), var(--accent-bronze));
+  background: var(--accent-gold);
   color: var(--text-invert);
   border: none;
-  box-shadow: 0 16px 36px rgba(154, 122, 75, 0.35);
 }
 
 .btn.primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 46px rgba(199, 164, 107, 0.4);
 }
 
 .btn.large {
@@ -533,13 +463,12 @@ p {
   position: relative;
   border-radius: 24px;
   border: 1px solid var(--border-subtle);
-  background: linear-gradient(160deg, rgba(199, 164, 107, 0.2), rgba(20, 17, 14, 0.9));
+  background: var(--surface-2);
   min-height: 320px;
   padding: 24px;
   display: grid;
   align-content: end;
   overflow: hidden;
-  box-shadow: var(--shadow-soft);
 }
 
 .video-frame::before {
@@ -567,13 +496,11 @@ p {
   color: var(--text-invert);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 18px 32px rgba(154, 122, 75, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .play-button:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(199, 164, 107, 0.4);
 }
 
 .video-caption {
@@ -683,7 +610,6 @@ p {
   border-radius: 26px;
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-glow);
 }
 
 .cta-sub {
@@ -793,7 +719,7 @@ p {
     right: -32px;
     width: 40px;
     height: 2px;
-    background: linear-gradient(90deg, rgba(57, 204, 204, 0.2), rgba(111, 66, 193, 0.8));
+    background: var(--border-subtle);
   }
 
   .step-card:not(:last-child)::before {
@@ -970,12 +896,10 @@ p {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-glow);
 }
 
 [data-theme='light'] .search-bar {
   background: rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-soft);
 }
 
 .search-bar.compact {
@@ -1074,7 +998,8 @@ p {
 
 .preference-select:has(select:focus-visible) {
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 2px rgba(199, 164, 107, 0.2);
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .search-suggestions {
@@ -1164,14 +1089,13 @@ p {
   border-radius: 18px;
   background: var(--surface-1);
   border: 1px solid var(--border-subtle);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
   min-height: 360px;
   overflow: hidden;
 }
 
 .product-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
 }
 
 .product-card:focus-visible {
@@ -1909,7 +1833,7 @@ p {
   height: 80px;
   margin: 0 auto;
   border-radius: 24px;
-  background: radial-gradient(circle, rgba(0, 123, 255, 0.35), transparent 60%);
+  background: var(--surface-1);
 }
 
 .mobile-tab-bar {

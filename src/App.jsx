@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import LiquidChrome from './components/LiquidChrome'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import MobileTabBar from './components/MobileTabBar'
@@ -88,18 +87,6 @@ function App() {
 
   return (
     <>
-      <div className="liquid-chrome-layer" aria-hidden="true">
-        <LiquidChrome
-          baseColor={[0.1, 0.1, 0.1]}
-          speed={0.2}
-          amplitude={0.3}
-          frequencyX={3}
-          frequencyY={3}
-          interactive
-        />
-      </div>
-      <div className="ambient-glow" aria-hidden="true"></div>
-
       <div className="app-shell">
         <Header />
         <OfflineBanner isOffline={isOffline} />
